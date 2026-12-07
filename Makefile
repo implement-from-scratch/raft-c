@@ -4,7 +4,7 @@
 # tests, one program each), tests/integration.sh (optional end-to-end test).
 # Every repo uses the same target names; see `make help`.
 
-TARGET := app
+TARGET := raftd
 
 CC ?= gcc
 # CFLAGS and LDFLAGS are for the user (make CFLAGS="-O0 -g"). Required flags

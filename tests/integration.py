@@ -127,8 +127,9 @@ try:
     check("every node holds the same log, committed and applied", ok, str(st))
 
     # 3. The leader crashes.
-    old = lead
-    old_term = int(status(old)["term"])
+    # (Ask again: under load, the cluster may have held another election.)
+    old, st = leader(everyone)
+    old_term = int(st[old]["term"])
     kill(old)
     rest = [i for i in everyone if i != old]
     lead, st = leader(rest)

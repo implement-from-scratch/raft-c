@@ -1,3 +1,3 @@
 # Header Files
 
-Public headers. `include/example.h` belongs to the example code; replace it.
+One header per file in `src/` except `main.c`. `raft.h` documents the state machine, its messages, and what its caller must do.

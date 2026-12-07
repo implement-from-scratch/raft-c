@@ -1,3 +1,8 @@
-# Source Code
+# Source
 
-`main.c` holds `main`; every other file here is linked into the unit tests as well. `example.c` and `main.c` are example code; replace them.
+| File | What it does |
+| :--- | :--- |
+| `raft.c` | the Raft algorithm, with no I/O |
+| `storage.c` | saving and loading term, vote, and log |
+| `kv.c` | the replicated key-value store |
+| `main.c` | `raftd`: UDP, ticks, clients |

@@ -42,10 +42,10 @@ void kv_apply(kv_t *kv, const char *cmd, char *out, size_t len)
         int i = find(kv, key);
         if (i < 0 && kv->count < KV_MAX) {
             i = kv->count++;
-            snprintf(kv->keys[i], KV_KEY, "%s", key);
+            snprintf(kv->keys[i], KV_KEY, "%.*s", KV_KEY - 1, key);
         }
         if (i >= 0) {
-            snprintf(kv->values[i], KV_VALUE, "%s", value);
+            snprintf(kv->values[i], KV_VALUE, "%.*s", KV_VALUE - 1, value);
             snprintf(out, len, "ok");
         } else {
             snprintf(out, len, "full");

@@ -86,7 +86,9 @@ static void persist(int i)
     free(s->log);
     s->log = malloc((r->log_len + 1) * sizeof(entry_t));
     CHECK(s->log != NULL);
-    memcpy(s->log, r->log, r->log_len * sizeof(entry_t));
+    if (r->log_len > 0) {
+        memcpy(s->log, r->log, r->log_len * sizeof(entry_t));
+    }
     s->len = r->log_len;
     r->persist_needed = false;
 }

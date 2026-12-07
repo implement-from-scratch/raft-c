@@ -1,14 +1,9 @@
 # Tests
 
-- `test_*.c`: unit tests. Each file is a standalone program linked against
-  everything in `src/` except `main.c`. Use `assert`, and test error paths as
-  well as the normal case.
-- `integration.sh`: runs the built program and checks its output. It takes
-  the program path and, optionally, a command to run it under (for example
-  valgrind, which `make valgrind` passes).
+- `test_raft.c`: five nodes in a simulated network with delays, losses, crashes, restarts, and partitions; checks election safety, state machine safety, and log matching after every event, over 20 random seeds.
+- `integration.py` (run by `integration.sh`): three `raftd` processes over UDP: an election, writes and reads, killing the leader, a restart that catches up, a partition, and a restart of every node.
 
 ```bash
-make test                 # all unit tests
-make test-one T=example   # only tests/test_example.c
-make integration-test     # tests/integration.sh
+make test
+make integration-test
 ```
